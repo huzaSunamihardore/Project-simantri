@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simantri - 14</title>
+    <!-- SEO Optimization -->
+    <meta
+      name="description"
+      content="Spark Admin - Premium Bootstrap 5 Admin Dashboard Template"
+    />
+    <meta name="author" content="Spark Admin Team" />
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="template/assets/images/favicon.ico"
+    />
+    <!-- Local Third-Party Libraries (100% Offline Compatible) -->
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/bootstrap/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/bootstrap-icons/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/apexcharts/apexcharts.css"
+    />
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/flatpickr/flatpickr.min.css"
+    />
+
+    <!-- Main Design System & Custom Stylesheet -->
+    <link rel="stylesheet" href="template/assets/css/main.css" />
+  </head>
+
+  <body>
+    <!-- ==========================================
+         START: Sidebar Component
+         Highly polished, dark-green sticky navigation
+         ========================================== -->
+    <div class="sidebar-wrapper" id="sidebar">
+      <!-- Brand Logo / Identity -->
+      <a href="index.html" class="sidebar-brand">
+        <i class="fa-solid fa-mosque" style="color: #b4f105"></i>
+        <span>Simantri - 14</span>
+      </a>
+
+      <div class="flex-grow-1 overflow-y-auto">
+        <!-- Group: Menu -->
+        <div class="sidebar-menu-section">
+          <div class="sidebar-menu-title">Menu</div>
+          <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+              <a
+                href="Dashboard.html"
+                class="sidebar-menu-link"
+                title="Dashboard"
+              >
+                <i class="bi-layout-sidebar-inset"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+
+            <li class="sidebar-menu-item">
+              <a
+                href="PoinWajib.html"
+                class="sidebar-menu-link"
+                title="Poin Wajib"
+              >
+                <i class="bi bi-shield-check"></i>
+                <span>Poin Wajib</span>
+              </a>
+            </li>
+            <li class="sidebar-menu-item">
+              <a
+                href="PoinSunnah.html"
+                class="sidebar-menu-link"
+                title="Point Sunnah"
+              >
+                <i class="bi bi-check2-square"></i>
+                <span>Point Sunnah</span>
+              </a>
+            </li>
+            <li class="sidebar-menu-item">
+              <a
+                href="TotalInput.html"
+                class="sidebar-menu-link active"
+                title="Total Poin"
+              >
+                <i class="bi bi-star-fill"></i>
+                <span>Total Poin</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- ==========================================
+         END: Sidebar Component
+         ========================================== -->
+
+    <!-- ==========================================
+         START: Main Content Area
+         ========================================== -->
+    <!-- START: Main Content Area -->
+    <div class="main-wrapper">
+      <!-- START: Top Navbar Component -->
+      <header class="navbar-custom">
+        <div class="navbar-left">
+          <button
+            class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+            id="desktop-sidebar-toggle"
+            aria-label="Minimize Sidebar"
+          >
+            <i class="bi bi-chevron-bar-left"></i>
+          </button>
+          <button
+            class="sidebar-toggle-btn me-2"
+            id="sidebar-toggle"
+            aria-label="Toggle Navigation"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+        <div class="navbar-actions ms-auto">
+          <button class="btn-custom btn-custom-danger" type="button">
+            <a href="Login.html" class="text-decoration-none text-light">
+              Log Out <i class="bi bi-door-open"></i
+            ></a>
+          </button>
+        </div>
+      </header>
+      <!-- END: Top Navbar Component -->
+
+      <!-- START: Dashboard Header Banner -->
+      <div class="page-header mb-4">
+        <div>
+          <h1 class="page-title fw-bold">Total Input & Rekapitulasi</h1>
+          <p class="text-muted">
+            Ringkasan poin dan data pelanggaran santri pekan ini.
+          </p>
+        </div>
+      </div>
+      <!-- END: Dashboard Header Banner -->
+
+      <!-- START: Main Layout Grid (Stat Cards) -->
+      <div class="row g-4 mb-4">
+        <!-- Stat Card 1: Total Poin -->
+        <div class="col-sm-6">
+          <div class="card alert-green-card p-3 shadow-sm border-0">
+            <div class="d-flex align-items-center">
+              <div class="flex-grow-1">
+                <h6 class="text-light mb-1">Total Seluruh Poin</h6>
+                <h3 class="text-light fw-bold mb-0" id="totalPoin">0</h3>
+              </div>
+              <div class="fs-1 text-light opacity-50">
+                <i class="bi bi-star-fill"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stat Card 2: Poin Wajib -->
+        <div class="col-sm-6">
+          <div class="card alert-green-card p-3 shadow-sm border-0">
+            <div class="d-flex align-items-center">
+              <div class="flex-grow-1">
+                <h6 class="text-light mb-1">Poin Wajib</h6>
+                <h3 class="text-light fw-bold mb-0" id="poinWajib">0</h3>
+              </div>
+              <div class="fs-1 text-light opacity-50">
+                <i class="bi bi-exclamation-circle-fill"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stat Card 3: Poin Sunnah -->
+
+        <!-- Stat Card 4: Total Akhir -->
+      </div>
+      <!-- END: TOP AREA -->
+
+      <!-- START: Section Tabel Pelanggaran -->
+      <div class="card shadow-sm border-0 p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h5 class="fw-bold mb-1">Pelanggaran</h5>
+            <small class="text-secondary"
+              >Daftar santri yang melanggar di pekan ini</small
+            >
+          </div>
+        </div>
+
+        <!-- Tabel yang sudah dibungkus rapi agar responsive -->
+        <div class="table-responsive">
+          <table class="table table-custom align-middle">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama</th>
+                <th>Pelanggaran</th>
+              </tr>
+            </thead>
+            <tbody id="daftarPelanggaran">
+              <!-- Data dari JS akan masuk ke sini -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- END: Section Tabel -->
+
+      <footer class="footer-custom">
+        <div class="footer-left">
+          <span class="footer-logo">
+            <i class="fa-solid fa-mosque" style="color: #12281e"></i> Simantri -
+            14
+          </span>
+          <span class="footer-separator">|</span>
+          <span class="footer-copy"
+            >&copy; 2026 Dibuat oleh
+            <strong class="text-dark">Team Simantri - 14</strong>
+          </span>
+        </div>
+      </footer>
+    </div>
+    <!-- END: Main Content Area -->
+    <!-- ==========================================
+    END: Main Content Area
+    ========================================== -->
+
+    <!-- Local Third-Party Libraries Script dependencies -->
+    <script src="template/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="template/assets/libs/apexcharts/apexcharts.min.js"></script>
+    <script src="template/assets/libs/flatpickr/flatpickr.min.js"></script>
+
+    <!-- Local dashboard interactions controller -->
+    <script src="template/assets/js/dashboard.js"></script>
+    <script
+      src="https://kit.fontawesome.com/27edcadcd4.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="template/assets/js/auth_script.js"></script>
+    <script src="template/assets/js/dashboard_totals_script.js"></script>
+  </body>
+</html>
