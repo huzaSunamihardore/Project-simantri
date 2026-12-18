@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIMANTRI 14 - ThemeWagon Premium Admin Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    />
+
+    <!-- FontAwesome 6 (CDN) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --tw-primary: #059669;
+        --tw-primary-dark: #047857;
+        --tw-dark-bg: #0f172a;
+        --tw-sidebar-bg: #12281e;
+        --tw-accent: #b4f105;
+        --tw-body-bg: #f1f5f9;
+        --tw-card-border: #e2e8f0;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: var(--tw-body-bg);
+        color: #334155;
+        overflow-x: hidden;
+      }
+
+      /* ----------------------------------------------------
+       * ThemeWagon Style Sidebar
+       * ---------------------------------------------------- */
+      .sidebar-wrapper {
+        width: 270px;
+        background-color: var(--tw-sidebar-bg);
+        min-height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1040;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .sidebar-brand {
+        padding: 24px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 1.3rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .sidebar-brand span {
+        color: var(--tw-accent);
+      }
+
+      .sidebar-menu-header {
+        padding: 16px 20px 8px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      .sidebar-nav {
+        list-style: none;
+        padding: 0 12px;
+        margin: 0;
+      }
+
+      .sidebar-nav .nav-item {
+        margin-bottom: 4px;
+      }
+
+      .sidebar-nav .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 16px;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 0.95rem;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+      }
+
+      .sidebar-nav .nav-link:hover,
+      .sidebar-nav .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: var(--tw-accent);
+      }
+
+      .sidebar-nav .nav-link i {
+        width: 20px;
+        text-align: center;
+        font-size: 1.1rem;
+      }
+
+      /* ----------------------------------------------------
+       * Main Content Wrapper
+       * ---------------------------------------------------- */
+      .main-content {
+        margin-left: 270px;
+        padding: 24px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s ease;
+      }
+
+      /* ThemeWagon Navbar Top */
+      .navbar-top {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 14px 24px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        border: 1px solid var(--tw-card-border);
+        margin-bottom: 24px;
+      }
+
+      .role-badge-tw {
+        font-size: 0.75rem;
+        padding: 6px 14px;
+        border-radius: 50px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .badge-pengasuhan {
+        background-color: #e0f2fe;
+        color: #0284c7;
+      }
+      .badge-ibadah {
+        background-color: #fef3c7;
+        color: #d97706;
+      }
+      .badge-santri {
+        background-color: #dcfce7;
+        color: #16a34a;
+      }
+
+      /* Stat Cards Modern Styling */
+      .card-stat-tw {
+        background: #ffffff;
+        border: 1px solid var(--tw-card-border);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .card-stat-tw:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+      }
+
+      .icon-box-tw {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+      }
+
+      .card-tw-custom {
+        background: #ffffff;
+        border: 1px solid var(--tw-card-border);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+      }
+
+      /* Login Screen */
+      .login-wrapper-tw {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f172a 0%, #12281e 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .view-section {
+        display: none;
+      }
+
+      .view-section.active-view {
+        display: block;
+      }
+
+      @media (max-width: 991.98px) {
+        .sidebar-wrapper {
+          margin-left: -270px;
+        }
+        .main-content {
+          margin-left: 0;
+        }
+        .sidebar-wrapper.show {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==========================================
+         1. LOGIN SCREEN (THEMEWAGON STYLE)
+         ========================================== -->
+    <div id="view-login" class="login-wrapper-tw view-section active-view">
+      <div
+        class="card card-tw-custom shadow-lg border-0 p-4"
+        style="max-width: 440px; width: 100%"
+      >
+        <div class="text-center mb-4">
+          <div class="d-inline-block p-3 rounded-circle bg-light mb-2">
+            <i class="fa-solid fa-mosque fa-2x text-success"></i>
+          </div>
+          <h3 class="fw-bold m-0">SIMANTRI - 14</h3>
+          <p class="text-muted small">Sistem Penilaian & Monitoring Santri</p>
+        </div>
+
+        <form id="formLogin">
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-secondary"
+              >USERNAME</label
+            >
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0"
+                ><i class="fa-solid fa-user text-muted"></i
+              ></span>
+              <input
+                type="text"
+                id="loginUsername"
+                class="form-control border-start-0 bg-light"
+                placeholder="Masukkan username"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label small fw-bold text-secondary"
+              >PASSWORD</label
+            >
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0"
+                ><i class="fa-solid fa-lock text-muted"></i
+              ></span>
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-control border-start-0 bg-light"
+                placeholder="Masukkan password"
+                required
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-success w-100 py-2.5 fw-bold shadow-sm mb-3"
+          >
+            <i class="fa-solid fa-right-to-bracket me-2"></i> Masuk Sekarang
+          </button>
+        </form>
+
+        <!-- Informational Demo Account Box -->
+        <div class="p-3 bg-light rounded-3 small border">
+          <div class="fw-bold text-dark mb-1">
+            <i class="fa-solid fa-circle-info text-primary me-1"></i> Akun Demo
+            Role:
+          </div>
+          <div class="mb-1">
+            <span class="badge bg-primary me-1">Pengasuhan</span>
+            <code>pengasuhan</code> / <code>pengasuhan123</code>
+          </div>
+          <div class="mb-1">
+            <span class="badge bg-warning text-dark me-1">Divisi Ibadah</span>
+            <code>ibadah</code> / <code>ibadah123</code>
+          </div>
+          <div>
+            <span class="badge bg-success me-1">Santri</span>
+            <code>santri</code> / <code>santri123</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         2. MAIN APP LAYOUT (NAVBAR & SIDEBAR)
+         ========================================== -->
+    <div id="app-layout" class="view-section">
+      <!-- SIDEBAR -->
+      <aside class="sidebar-wrapper" id="sidebar">
+        <a href="#" class="sidebar-brand">
+          <i class="fa-solid fa-mosque"></i>
+          <div>Simantri <span>- 14</span></div>
+        </a>
+
+        <div class="sidebar-menu-header">Menu Utama</div>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a
+              href="#"
+              class="nav-link active"
+              id="nav-dashboard"
+              onclick="switchNav('dashboard')"
+            >
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Dashboard Laporan</span>
+            </a>
+          </li>
+          <li class="nav-item role-only-ibadah">
+            <a
+              href="#"
+              class="nav-link"
+              id="nav-poin-wajib"
+              onclick="switchNav('poin-wajib')"
+            >
+              <i class="fa-solid fa-square-check"></i>
+              <span>Input Poin Wajib</span>
+            </a>
+          </li>
+          <li class="nav-item role-only-ibadah">
+            <a
+              href="#"
+              class="nav-link"
+              id="nav-total-input"
+              onclick="switchNav('total-input')"
+            >
+              <i class="fa-solid fa-clipboard-list"></i>
+              <span>Total Input & Evaluasi</span>
+            </a>
+          </li>
+          <li class="nav-item role-only-santri">
+            <a
+              href="#"
+              class="nav-link"
+              id="nav-poin-sunnah"
+              onclick="switchNav('poin-sunnah')"
+            >
+              <i class="fa-solid fa-star"></i>
+              <span>Input Poin Sunnah</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <main class="main-content">
+        <!-- TOP NAVBAR -->
+        <header
+          class="navbar-top d-flex justify-content-between align-items-center"
+        >
+          <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-light d-lg-none" onclick="toggleSidebar()">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <h5 class="fw-bold m-0" id="pageTitleDisplay">Dashboard</h5>
+          </div>
+
+          <div class="d-flex align-items-center gap-3">
+            <div class="text-end">
+              <div class="fw-bold small" id="userNameDisplay">User Name</div>
+              <span class="role-badge-tw" id="userRoleBadge">Role</span>
+            </div>
+            <button
+              class="btn btn-outline-danger btn-sm rounded-circle p-2"
+              onclick="handleLogout()"
+              title="Logout"
+            >
+              <i class="fa-solid fa-power-off"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- SUB-PAGE: DASHBOARD (VIEW ONLY UNTUK PENGASUHAN / REDIRECT DESTINATION) -->
+        <div id="page-dashboard" class="sub-page">
+          <!-- Quick Stat Row -->
+          <div class="row g-4 mb-4">
+            <div class="col-sm-6 col-xl-3">
+              <div class="card-stat-tw">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="text-muted small fw-semibold"
+                      >TOTAL POIN SANTRI</span
+                    >
+                    <h2 class="fw-bold m-0 mt-1" id="statTotalPoin">0</h2>
+                  </div>
+                  <div class="icon-box-tw bg-success-subtle text-success">
+                    <i class="fa-solid fa-award"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="card-stat-tw">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="text-muted small fw-semibold"
+                      >POIN SHALAT WAJIB</span
+                    >
+                    <h2 class="fw-bold m-0 mt-1" id="statPoinWajib">0</h2>
+                  </div>
+                  <div class="icon-box-tw bg-primary-subtle text-primary">
+                    <i class="fa-solid fa-kaaba"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="card-stat-tw">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="text-muted small fw-semibold"
+                      >POIN IBADAH SUNNAH</span
+                    >
+                    <h2 class="fw-bold m-0 mt-1" id="statPoinSunnah">0</h2>
+                  </div>
+                  <div class="icon-box-tw bg-warning-subtle text-warning">
+                    <i class="fa-solid fa-sun"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="card-stat-tw">
+                <div class="d-flex align-items-center justify-content-between">
+                  <div>
+                    <span class="text-muted small fw-semibold"
+                      >STATUS EVALUASI</span
+                    >
+                    <h5
+                      class="fw-bold text-success m-0 mt-2"
+                      id="statStatusLaporan"
+                    >
+                      Terverifikasi
+                    </h5>
+                  </div>
+                  <div class="icon-box-tw bg-info-subtle text-info">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Monitoring Pengasuhan -->
+          <div class="card-tw-custom">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <h5 class="fw-bold mb-1">
+                  <i class="fa-solid fa-table-list text-success me-2"></i
+                  >Laporan Hasil Input Poin Pekan Ini
+                </h5>
+                <p class="text-muted small m-0">
+                  Ringkasan nilai akumulasi seluruh santri (Pengasuhan mode
+                  view-only)
+                </p>
+              </div>
+              <span class="badge bg-light text-dark border py-2 px-3"
+                ><i class="fa-solid fa-eye me-1"></i> Read-Only View</span
+              >
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>MAHASANTRI</th>
+                    <th>SHALAT WAJIB (MAX 60)</th>
+                    <th>DZIKIR PAGI/PETANG</th>
+                    <th>IBADAH SUNNAH</th>
+                    <th>TOTAL POIN</th>
+                    <th>STATUS KETUNTASAN</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyDashboard">
+                  <!-- JS Dynamic Content -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PAGE: INPUT POIN WAJIB (DIVISI IBADAH) -->
+        <div id="page-poin-wajib" class="sub-page" style="display: none">
+          <div class="card-tw-custom">
+            <div
+              class="d-flex align-items-center gap-3 mb-4 border-bottom pb-3"
+            >
+              <div class="p-3 bg-success-subtle text-success rounded-3 fs-4">
+                <i class="fa-solid fa-kaaba"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold m-0">Form Input Ibadah Wajib Harian</h5>
+                <p class="text-muted small m-0">
+                  Input poin shalat fardhu 5 waktu & dzikir. Setelah klik
+                  simpan, Anda akan di-redirect ke Dashboard.
+                </p>
+              </div>
+            </div>
+
+            <form id="formInputWajib">
+              <div class="mb-4">
+                <label class="form-label fw-bold text-secondary small"
+                  >NAMA MAHASANTRI *</label
+                >
+                <select
+                  class="form-select form-select-lg"
+                  id="selectSantriWajib"
+                  required
+                >
+                  <option value="" selected disabled>
+                    -- Pilih Mahasantri --
+                  </option>
+                </select>
+              </div>
+
+              <h6 class="fw-bold mb-3 text-dark">
+                <i class="fa-solid fa-clock me-2 text-success"></i>Shalat Fardhu
+                Berjamaah di Masjid
+              </h6>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <div
+                    class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center"
+                  >
+                    <div class="form-check">
+                      <input
+                        class="form-check-input cb-wajib"
+                        type="checkbox"
+                        value="20"
+                        id="wSubuh"
+                      />
+                      <label class="form-check-label fw-bold" for="wSubuh"
+                        >Shalat Subuh</label
+                      >
+                    </div>
+                    <span class="badge bg-success-subtle text-success fw-bold"
+                      >+20 Poin</span
+                    >
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div
+                    class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center"
+                  >
+                    <div class="form-check">
+                      <input
+                        class="form-check-input cb-wajib"
+                        type="checkbox"
+                        value="10"
+                        id="wDzuhur"
+                      />
+                      <label class="form-check-label fw-bold" for="wDzuhur"
+                        >Shalat Dzuhur</label
+                      >
+                    </div>
+                    <span class="badge bg-success-subtle text-success fw-bold"
+                      >+10 Poin</span
+                    >
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div
+                    class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center"
+                  >
+                    <div class="form-check">
+                      <input
+                        class="form-check-input cb-wajib"
+                        type="checkbox"
+                        value="10"
+                        id="wAshar"
+                      />
+                      <label class="form-check-label fw-bold" for="wAshar"
+                        >Shalat Ashar</label
+                      >
+                    </div>
+                    <span class="badge bg-success-subtle text-success fw-bold"
+                      >+10 Poin</span
+                    >
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div
+                    class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center"
+                  >
+                    <div class="form-check">
+                      <input
+                        class="form-check-input cb-wajib"
+                        type="checkbox"
+                        value="10"
+                        id="wMaghrib"
+                      />
+                      <label class="form-check-label fw-bold" for="wMaghrib"
+                        >Shalat Maghrib</label
+                      >
+                    </div>
+                    <span class="badge bg-success-subtle text-success fw-bold"
+                      >+10 Poin</span
+                    >
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div
+                    class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center"
+                  >
+                    <div class="form-check">
+                      <input
+                        class="form-check-input cb-wajib"
+                        type="checkbox"
+                        value="10"
+                        id="wIsya"
+                      />
+                      <label class="form-check-label fw-bold" for="wIsya"
+                        >Shalat Isya</label
+                      >
+                    </div>
+                    <span class="badge bg-success-subtle text-success fw-bold"
+                      >+10 Poin</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <h6 class="fw-bold mb-3 text-dark">
+                <i class="fa-solid fa-book-open me-2 text-success"></i>Dzikir
+                Al-Ma'tsurat
+              </h6>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <div
+                    class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center"
+                  >
+                    <div class="form-check">
+                      <input
+                        class="form-check-input cb-dzikir"
+                        type="checkbox"
+                        value="10"
+                        id="wDzikirPagi"
+                      />
+                      <label class="form-check-label fw-bold" for="wDzikirPagi"
+                        >Dzikir Pagi</label
+                      >
+                    </div>
+                    <span class="badge bg-info-subtle text-info fw-bold"
+                      >+10 Poin</span
+                    >
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div
+                    class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center"
+                  >
+                    <div class="form-check">
+                      <input
+                        class="form-check-input cb-dzikir"
+                        type="checkbox"
+                        value="10"
+                        id="wDzikirPetang"
+                      />
+                      <label
+                        class="form-check-label fw-bold"
+                        for="wDzikirPetang"
+                        >Dzikir Petang</label
+                      >
+                    </div>
+                    <span class="badge bg-info-subtle text-info fw-bold"
+                      >+10 Poin</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="p-3 bg-light border rounded-3 d-flex justify-content-between align-items-center mb-4"
+              >
+                <span class="fw-bold text-secondary"
+                  >Akan Tersimpan & Direct Ke Dashboard:</span
+                >
+                <span class="fs-4 fw-bold text-success" id="wajibCalcText"
+                  >0 Poin</span
+                >
+              </div>
+
+              <button type="submit" class="btn btn-success fw-bold px-4 py-2.5">
+                <i class="fa-solid fa-floppy-disk me-2"></i> Simpan Poin Wajib
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- SUB-PAGE: TOTAL INPUT & EVALUASI (DIVISI IBADAH) -->
+        <div id="page-total-input" class="sub-page" style="display: none">
+          <div class="card-tw-custom">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h5 class="fw-bold m-0">
+                  <i class="fa-solid fa-users-slash text-danger me-2"></i>Daftar
+                  Santri Tidak Memenuhi Poin Wajib
+                </h5>
+                <p class="text-muted small m-0">
+                  Filter santri yang akumulasi poin shalat fardhu masjid di
+                  bawah target minimum (60 Poin)
+                </p>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th>NAMA MAHASANTRI</th>
+                    <th>CAPAIAN SHALAT WAJIB</th>
+                    <th>DZIKIR AL-MA'TSURAT</th>
+                    <th>STATUS TUNTAS</th>
+                    <th>ACTION PENGINGAT</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyTotalInput">
+                  <!-- JS Dynamic Content -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PAGE: INPUT POIN SUNNAH (ROLE: SANTRI) -->
+        <div id="page-poin-sunnah" class="sub-page" style="display: none">
+          <div class="card-tw-custom">
+            <div
+              class="d-flex align-items-center gap-3 mb-4 border-bottom pb-3"
+            >
+              <div class="p-3 bg-warning-subtle text-warning rounded-3 fs-4">
+                <i class="fa-solid fa-sun"></i>
+              </div>
+              <div>
+                <h5 class="fw-bold m-0">Form Input Ibadah Sunnah Mandiri</h5>
+                <p class="text-muted small m-0">
+                  Centang amalan sunnah hari ini. Setelah klik simpan, Anda akan
+                  di-redirect ke Dashboard.
+                </p>
+              </div>
+            </div>
+
+            <form id="formInputSunnah">
+              <div class="mb-4">
+                <label class="form-label fw-bold text-secondary small"
+                  >NAMA MAHASANTRI *</label
+                >
+                <select
+                  class="form-select form-select-lg"
+                  id="selectSantriSunnah"
+                  required
+                >
+                  <option value="" selected disabled>
+                    -- Pilih Mahasantri --
+                  </option>
+                </select>
+              </div>
+
+              <div class="vstack gap-3 mb-4">
+                <div
+                  class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center"
+                >
+                  <div class="form-check">
+                    <input
+                      class="form-check-input cb-sunnah"
+                      type="checkbox"
+                      value="10"
+                      id="sDzikirPagi"
+                    />
+                    <label class="form-check-label fw-bold" for="sDzikirPagi"
+                      >Dzikir Pagi</label
+                    >
+                  </div>
+                  <span
+                    class="badge bg-warning-subtle text-warning-emphasis fw-bold"
+                    >+10 Poin</span
+                  >
+                </div>
+
+                <div
+                  class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center"
+                >
+                  <div class="form-check">
+                    <input
+                      class="form-check-input cb-sunnah"
+                      type="checkbox"
+                      value="10"
+                      id="sDzikirPetang"
+                    />
+                    <label class="form-check-label fw-bold" for="sDzikirPetang"
+                      >Dzikir Petang</label
+                    >
+                  </div>
+                  <span
+                    class="badge bg-warning-subtle text-warning-emphasis fw-bold"
+                    >+10 Poin</span
+                  >
+                </div>
+
+                <div
+                  class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center"
+                >
+                  <div class="form-check">
+                    <input
+                      class="form-check-input cb-sunnah"
+                      type="checkbox"
+                      value="15"
+                      id="sDhuha"
+                    />
+                    <label class="form-check-label fw-bold" for="sDhuha"
+                      >Shalat Dhuha</label
+                    >
+                  </div>
+                  <span
+                    class="badge bg-warning-subtle text-warning-emphasis fw-bold"
+                    >+15 Poin</span
+                  >
+                </div>
+
+                <div
+                  class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center"
+                >
+                  <div class="form-check">
+                    <input
+                      class="form-check-input cb-sunnah"
+                      type="checkbox"
+                      value="20"
+                      id="sTahajud"
+                    />
+                    <label class="form-check-label fw-bold" for="sTahajud"
+                      >Shalat Tahajud / Qiyamul Lail</label
+                    >
+                  </div>
+                  <span
+                    class="badge bg-warning-subtle text-warning-emphasis fw-bold"
+                    >+20 Poin</span
+                  >
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-warning text-dark fw-bold px-4 py-2.5"
+              >
+                <i class="fa-solid fa-cloud-arrow-up me-2"></i> Simpan Poin
+                Sunnah
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <footer class="mt-auto pt-4 text-center text-muted small">
+          &copy; 2026 <strong>Team Simantri - 14</strong>. Developed with
+          ThemeWagon UI & Bootstrap 5.
+        </footer>
+      </main>
+    </div>
+
+    <!-- JS dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      /**
+       * SIMANTRI 14 - APP CORE SCRIPT
+       */
+
+      const MAHASANTRI_LIST = [
+        "Abdirahman Mustakim",
+        "Abdur Rahman Hafiz",
+        "Aby Zein Ahmad Al-Ghazy",
+        "Achmad Ramdani",
+        "Adit Aufa",
+        "Adli Fathi Rayhan",
+        "Adwamussyukur",
+        "Dzulqornain Syaiful Haq",
+        "Fadlu Rizal Haula Rosul",
+        "Faiq Altafazqiilah",
+        "Falaq Ibadur Rahman",
+        "Farras Dahyal Afkar",
+        "Farrel Syafiq Aidawan",
+        "Fatir Ziada Ramadhan",
+        "Gibran Farid Afif",
+        "Hamid Hasbullah",
+        "Hardi Firmansyah",
+        "Hummam Abdul Rosyiid",
+        "Ibnu Azka Hilal Arsyad",
+        "Igor Rayhan Zufri",
+        "Ilham Mukharifin Al-Zen",
+        "Kurniawan",
+        "M. Fathir Rizki",
+        "Maulana Firzaki Ichwan",
+        "Mochamad Rafif Saputra",
+        "Muhamad Pandan Huza",
+        "Muhammad Abyan Ali",
+        "Muhammad Al Ayyubi Zami Ramadhan",
+        "Muhammad Al Fazari",
+        "Muhammad Alfatih Rianta",
+        "Muhammad Axras Sulaiman",
+        "Muhammad Dani Hayyatullah",
+        "Muhammad Haikal Razzan",
+        "Muhammad Hasan Firmawan",
+        "Muhammad Ibrahim Annagiib",
+        "Muhammad Iqbal Abdullah",
+        "Muhammad Iqbal Jauhar Multazam",
+        "Muhammad Maula Hafizh",
+        "Muhammad Rasya Afkhar",
+        "Muhammad Ridwan Hidayatullah",
+        "Muhammad Rizqi Shalahuddin",
+        "Muhammad Syafa'at Alfarij",
+        "Muhammad Zakiyy Nurhidayat",
+        "Rasya Rahman",
+        "Ridho Budiman",
+        "Rizky Ramadhan Al Faruqi",
+        "Sabiq",
+        "Salman Al Farisy",
+        "Salman Alfarisy",
+        "Sulthan Malikussaleh",
+      ];
+
+      const USER_ACCOUNTS = {
+        pengasuhan: {
+          name: "Ustadz Pengasuhan",
+          role: "pengasuhan",
+          pass: "pengasuhan123",
+        },
+        ibadah: {
+          name: "Admin Divisi Ibadah",
+          role: "divisi_ibadah",
+          pass: "ibadah123",
+        },
+        santri: {
+          name: "Mahasantri Active",
+          role: "santri",
+          pass: "santri123",
+        },
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        initStorageData();
+        populateSantriSelects();
+        checkSession();
+        bindEvents();
+      });
+
+      function initStorageData() {
+        if (!localStorage.getItem("simantri_records")) {
+          const sampleData = [
+            {
+              nama: "Abdirahman Mustakim",
+              poinWajib: 60,
+              dzikir: 20,
+              sunnah: 25,
+              tuntas: true,
+            },
+            {
+              nama: "Adit Aufa",
+              poinWajib: 40,
+              dzikir: 10,
+              sunnah: 0,
+              tuntas: false,
+            },
+            {
+              nama: "Farras Dahyal Afkar",
+              poinWajib: 30,
+              dzikir: 0,
+              sunnah: 10,
+              tuntas: false,
+            },
+          ];
+          localStorage.setItem("simantri_records", JSON.stringify(sampleData));
+        }
+      }
+
+      function populateSantriSelects() {
+        const selects = [
+          document.getElementById("selectSantriWajib"),
+          document.getElementById("selectSantriSunnah"),
+        ];
+        selects.forEach((select) => {
+          if (!select) return;
+          MAHASANTRI_LIST.sort().forEach((nama) => {
+            const opt = document.createElement("option");
+            opt.value = nama;
+            opt.textContent = nama;
+            select.appendChild(opt);
+          });
+        });
+      }
+
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("show");
+      }
+
+      // LOGIN HANDLER
+      document.getElementById("formLogin").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const u = document
+          .getElementById("loginUsername")
+          .value.trim()
+          .toLowerCase();
+        const p = document.getElementById("loginPassword").value;
+
+        const acc = USER_ACCOUNTS[u];
+        if (acc && acc.pass === p) {
+          sessionStorage.setItem("activeUser", JSON.stringify(acc));
+          checkSession();
+        } else {
+          alert(
+            "Kredensial tidak valid! Silakan cek kembali username/password.",
+          );
+        }
+      });
+
+      function handleLogout() {
+        sessionStorage.removeItem("activeUser");
+        checkSession();
+      }
+
+      // SESSION ROUTING
+      function checkSession() {
+        const session = sessionStorage.getItem("activeUser");
+
+        if (!session) {
+          document
+            .querySelectorAll(".view-section")
+            .forEach((el) => el.classList.remove("active-view"));
+          document.getElementById("view-login").classList.add("active-view");
+          return;
+        }
+
+        const user = JSON.parse(session);
+        document
+          .querySelectorAll(".view-section")
+          .forEach((el) => el.classList.remove("active-view"));
+        document.getElementById("app-layout").classList.add("active-view");
+
+        // Profile Info UI
+        document.getElementById("userNameDisplay").textContent = user.name;
+        const badge = document.getElementById("userRoleBadge");
+        badge.textContent = user.role.replace("_", " ");
+        badge.className =
+          "role-badge-tw badge-" +
+          (user.role === "divisi_ibadah" ? "ibadah" : user.role);
+
+        // Sidebar Options Access Control
+        document
+          .querySelectorAll(".role-only-ibadah")
+          .forEach(
+            (el) =>
+              (el.style.display =
+                user.role === "divisi_ibadah" ? "block" : "none"),
+          );
+        document
+          .querySelectorAll(".role-only-santri")
+          .forEach(
+            (el) =>
+              (el.style.display = user.role === "santri" ? "block" : "none"),
+          );
+
+        // Redirect Landing Rules
+        if (user.role === "pengasuhan") switchNav("dashboard");
+        else if (user.role === "divisi_ibadah") switchNav("poin-wajib");
+        else if (user.role === "santri") switchNav("poin-sunnah");
+      }
+
+      function switchNav(pageKey) {
+        document
+          .querySelectorAll(".sub-page")
+          .forEach((p) => (p.style.display = "none"));
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((l) => l.classList.remove("active"));
+
+        if (pageKey === "dashboard") {
+          document.getElementById("page-dashboard").style.display = "block";
+          document.getElementById("nav-dashboard").classList.add("active");
+          document.getElementById("pageTitleDisplay").textContent =
+            "Dashboard Monitoring";
+          renderDashboardTable();
+        } else if (pageKey === "poin-wajib") {
+          document.getElementById("page-poin-wajib").style.display = "block";
+          document.getElementById("nav-poin-wajib").classList.add("active");
+          document.getElementById("pageTitleDisplay").textContent =
+            "Form Input Poin Wajib";
+        } else if (pageKey === "total-input") {
+          document.getElementById("page-total-input").style.display = "block";
+          document.getElementById("nav-total-input").classList.add("active");
+          document.getElementById("pageTitleDisplay").textContent =
+            "Total Input & Evaluasi Santri";
+          renderTotalInputTable();
+        } else if (pageKey === "poin-sunnah") {
+          document.getElementById("page-poin-sunnah").style.display = "block";
+          document.getElementById("nav-poin-sunnah").classList.add("active");
+          document.getElementById("pageTitleDisplay").textContent =
+            "Form Input Poin Sunnah";
+        }
+      }
+
+      function bindEvents() {
+        // Calculate Wajib Poin Live
+        const cbsW = document.querySelectorAll(".cb-wajib, .cb-dzikir");
+        cbsW.forEach((cb) =>
+          cb.addEventListener("change", () => {
+            let tot = 0;
+            cbsW.forEach((c) => {
+              if (c.checked) tot += parseInt(c.value);
+            });
+            document.getElementById("wajibCalcText").textContent =
+              tot + " Poin";
+          }),
+        );
+
+        // SUBMIT FORM POIN WAJIB -> REDIRECT DASHBOARD
+        document
+          .getElementById("formInputWajib")
+          .addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nama = document.getElementById("selectSantriWajib").value;
+
+            let pWajib = 0,
+              pDzikir = 0;
+            document
+              .querySelectorAll(".cb-wajib:checked")
+              .forEach((c) => (pWajib += parseInt(c.value)));
+            document
+              .querySelectorAll(".cb-dzikir:checked")
+              .forEach((c) => (pDzikir += parseInt(c.value)));
+
+            saveData(nama, pWajib, pDzikir, 0, pWajib >= 60);
+
+            alert(
+              `Data Poin Wajib untuk ${nama} berhasil disimpan!\nSistem me-redirect Anda ke Dashboard.`,
+            );
+            e.target.reset();
+            document.getElementById("wajibCalcText").textContent = "0 Poin";
+            switchNav("dashboard"); // <--- DIRECT REDIRECT TO DASHBOARD
+          });
+
+        // SUBMIT FORM POIN SUNNAH -> REDIRECT DASHBOARD
+        document
+          .getElementById("formInputSunnah")
+          .addEventListener("submit", (e) => {
+            e.preventDefault();
+            const nama = document.getElementById("selectSantriSunnah").value;
+
+            let pSunnah = 0;
+            document
+              .querySelectorAll(".cb-sunnah:checked")
+              .forEach((c) => (pSunnah += parseInt(c.value)));
+
+            saveData(nama, 0, 0, pSunnah, true);
+
+            alert(
+              `Data Poin Sunnah untuk ${nama} berhasil ditambahkan!\nSistem me-redirect Anda ke Dashboard.`,
+            );
+            e.target.reset();
+            switchNav("dashboard"); // <--- DIRECT REDIRECT TO DASHBOARD
+          });
+      }
+
+      function saveData(nama, wajib, dzikir, sunnah, tuntas) {
+        let records =
+          JSON.parse(localStorage.getItem("simantri_records")) || [];
+        let index = records.findIndex((r) => r.nama === nama);
+
+        if (index !== -1) {
+          records[index].poinWajib = Math.max(records[index].poinWajib, wajib);
+          records[index].dzikir += dzikir;
+          records[index].sunnah += sunnah;
+          records[index].tuntas = records[index].poinWajib >= 60;
+        } else {
+          records.push({
+            nama,
+            poinWajib: wajib,
+            dzikir,
+            sunnah,
+            tuntas: wajib >= 60,
+          });
+        }
+        localStorage.setItem("simantri_records", JSON.stringify(records));
+      }
+
+      function renderDashboardTable() {
+        const records =
+          JSON.parse(localStorage.getItem("simantri_records")) || [];
+        const tbody = document.getElementById("tbodyDashboard");
+        tbody.innerHTML = "";
+
+        let grandTotal = 0,
+          grandWajib = 0,
+          grandSunnah = 0;
+
+        records.forEach((r) => {
+          const total = r.poinWajib + r.dzikir + r.sunnah;
+          grandTotal += total;
+          grandWajib += r.poinWajib;
+          grandSunnah += r.sunnah;
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong class="text-dark">${r.nama}</strong></td>
+            <td><span class="badge bg-primary-subtle text-primary fw-bold">${r.poinWajib} / 60 Poin</span></td>
+            <td><span class="badge bg-info-subtle text-info fw-bold">${r.dzikir} Poin</span></td>
+            <td><span class="badge bg-warning-subtle text-warning-emphasis fw-bold">+${r.sunnah} Poin</span></td>
+            <td><strong class="text-success fs-6">${total} Poin</strong></td>
+            <td>
+              ${
+                r.tuntas
+                  ? '<span class="badge bg-success-subtle text-success fw-bold"><i class="fa-solid fa-circle-check me-1"></i> TUNTAS</span>'
+                  : '<span class="badge bg-danger-subtle text-danger fw-bold"><i class="fa-solid fa-triangle-exclamation me-1"></i> BELUM TUNTAS</span>'
+              }
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById("statTotalPoin").textContent = grandTotal;
+        document.getElementById("statPoinWajib").textContent = grandWajib;
+        document.getElementById("statPoinSunnah").textContent = grandSunnah;
+      }
+
+      function renderTotalInputTable() {
+        const records =
+          JSON.parse(localStorage.getItem("simantri_records")) || [];
+        const tbody = document.getElementById("tbodyTotalInput");
+        tbody.innerHTML = "";
+
+        const santriBermasalah = records.filter((r) => !r.tuntas);
+
+        if (santriBermasalah.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center text-success py-4"><i class="fa-solid fa-circle-check fa-2x mb-2 d-block"></i> Semua santri telah memenuhi target poin shalat wajib.</td></tr>`;
+        } else {
+          santriBermasalah.forEach((r) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><strong class="text-danger">${r.nama}</strong></td>
+              <td><span class="badge bg-danger-subtle text-danger fw-bold">${r.poinWajib} / 60 Poin</span></td>
+              <td><span class="badge bg-info-subtle text-info fw-bold">${r.dzikir} Poin</span></td>
+              <td><span class="badge bg-danger text-white">Tidak Tuntas</span></td>
+              <td>
+                <button class="btn btn-outline-danger btn-sm fw-bold" onclick="alert('Peringatan dikirim ke ${r.nama}')">
+                  <i class="fa-solid fa-bell me-1"></i> Kirim Pengingat
+                </button>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

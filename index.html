@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Simantri - 14</title>
+
+    <!-- SEO Optimization -->
+    <meta
+      name="description"
+      content="Login Screen - Spark Admin Premium Bootstrap 5 Admin Dashboard Template"
+    />
+    <meta name="author" content="Spark Admin Team" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="template/assets/images/favicon.ico"
+    />
+
+    <!-- Local Third-Party Libraries (100% Offline Compatible) -->
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/bootstrap/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/bootstrap-icons/bootstrap-icons.css"
+    />
+
+    <!-- Main Design System & Custom Stylesheet -->
+    <link rel="stylesheet" href="template/assets/css/main.css" />
+
+    <style>
+      .login-input-group {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+      }
+
+      .login-input-group i.input-icon {
+        position: absolute;
+        left: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .password-toggle-btn {
+        position: absolute;
+        right: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+      }
+
+      #usernameErr,
+      #passwordErr {
+        display: block;
+        margin-top: 0.35rem;
+        color: #dc3545;
+        font-size: 0.8rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row min-vh-100">
+        <!-- kiri -->
+        <div class="col-lg-6 bg-white d-flex flex-column">
+          <div class="p-4">
+            <h4 class="fw-bold">
+              <i class="fa-solid fa-mosque fa-xl"></i>Simantri - 14
+            </h4>
+          </div>
+          <div
+            class="d-flex justify-content-center align-items-center flex-grow-1"
+          >
+            <div class="w-75">
+              <h2 class="fw-bold">Welcome Back!!</h2>
+              <p class="text-secondary mb-4">Silahkan Login</p>
+              <form
+                action="index.html"
+                method="GET"
+                id="loginForm"
+                class="needs-validation"
+                novalidate
+              >
+                <!-- Email Input Group -->
+                <div class="login-form-group">
+                  <label for="username" class="login-form-label">
+                    Username
+                  </label>
+
+                  <div class="login-input-group">
+                    <i class="bi bi-person input-icon"></i>
+
+                    <input
+                      type="text"
+                      id="username"
+                      class="login-input"
+                      placeholder="Masukkan Username"
+                      required
+                    />
+                  </div>
+
+                  <small id="usernameErr"></small>
+                </div>
+
+                <!-- Password Input Group -->
+                <div class="login-form-group">
+                  <label for="password" class="login-form-label">
+                    Password
+                  </label>
+
+                  <div class="login-input-group">
+                    <i class="bi bi-shield-lock input-icon"></i>
+
+                    <input
+                      type="password"
+                      id="password"
+                      class="login-input login-input-password"
+                      placeholder="Masukkan Password"
+                      required
+                    />
+
+                    <button
+                      type="button"
+                      class="password-toggle-btn"
+                      id="toggle-password"
+                      aria-label="Show password"
+                    >
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+
+                  <small id="passwordErr"></small>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-login" id="btn-submit">
+                  <span>Sign In to Dashboard</span>
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- kanan -->
+        <div
+          class="col-lg-6 d-flex justify-content-center align-items-center"
+          style="background-color: var(--brand-forest-medium)"
+        >
+          <div class="text-center">
+            <h1 class="text-white fw-bold">
+              <i class="fa-solid fa-mosque fa-xl"></i> Simantri - 14
+            </h1>
+            <small class="text-white">Catat Kebaikan, Bangun Kebiasaan</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap -->
+<script src="template/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<!-- Font Awesome -->
+<script
+  src="https://kit.fontawesome.com/b45cc5b13d.js"
+  crossorigin="anonymous"
+></script>
+
+<script src="template/assets/js/auth_script.js"></script>
+  </body>
+</html>

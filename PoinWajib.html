@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simantri - Input Poin Wajib Harian</title>
+    <!-- SEO Optimization -->
+    <meta
+      name="description"
+      content="Spark Admin - Premium Bootstrap 5 Admin Dashboard Template"
+    />
+    <meta name="author" content="Spark Admin Team" />
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="template/assets/images/favicon.ico"
+    />
+    <!-- Local Third-Party Libraries (100% Offline Compatible) -->
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/bootstrap/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/bootstrap-icons/bootstrap-icons.css"
+    />
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/apexcharts/apexcharts.css"
+    />
+    <link
+      rel="stylesheet"
+      href="template/assets/libs/flatpickr/flatpickr.min.css"
+    />
+    <!-- Main Design System & Custom Stylesheet -->
+    <link rel="stylesheet" href="template/assets/css/main.css" />
+  </head>
+  <style>
+    .header-form {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0 20px;
+      padding: 20px 0 14px;
+    }
+  </style>
+  <body>
+    <!-- ==========================================
+         START: Sidebar Component
+         Highly polished, dark-green sticky navigation
+         ========================================== -->
+    <div class="sidebar-wrapper" id="sidebar">
+      <!-- Brand Logo / Identity -->
+      <a href="proyek.html" class="sidebar-brand">
+        <span
+          ><i class="fa-solid fa-mosque me-2" style="color: #b4f105"></i
+          >Simantri-14</span
+        >
+      </a>
+      <!-- Navigation Menu -->
+      <div class="flex-grow-1 overflow-y-auto">
+        <!-- Group: Menu -->
+        <div class="sidebar-menu-section">
+          <div class="sidebar-menu-title">Menu</div>
+          <ul class="sidebar-menu-list">
+            <li class="sidebar-menu-item">
+              <a
+                href="Dashboard.html"
+                class="sidebar-menu-link"
+                title="Dashboard"
+              >
+                <i class="bi-layout-sidebar-inset"></i>
+                <span>Dashboard</span>
+              </a>
+            </li>
+
+            <li class="sidebar-menu-item">
+              <a
+                href="PoinWajib.html"
+                class="sidebar-menu-link active"
+                title="Poin Wajib"
+              >
+                <i class="bi bi-shield-check"></i>
+                <span>Poin Wajib</span>
+              </a>
+            </li>
+            <li class="sidebar-menu-item">
+              <a
+                href="PoinSunnah.html"
+                class="sidebar-menu-link"
+                title="Point Sunnah"
+              >
+                <i class="bi bi-check2-square"></i>
+                <span>Point Sunnah</span>
+              </a>
+            </li>
+            <li class="sidebar-menu-item">
+              <a
+                href="TotalInput.html"
+                class="sidebar-menu-link"
+                title="Total Poin"
+              >
+                <i class="bi bi-star-fill"></i>
+                <span>Total Poin</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- ==========================================
+         END: Sidebar Component
+         ========================================== -->
+    <!-- ==========================================
+         START: Main Content Area
+         ========================================== -->
+    <div class="main-wrapper">
+      <!-- START: Top Navbar Component -->
+      <header class="navbar-custom">
+        <div class="navbar-left">
+          <!-- Desktop sidebar toggle (visible on large screens only) -->
+          <button
+            class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+            id="desktop-sidebar-toggle"
+            aria-label="Minimize Sidebar"
+          >
+            <i class="bi bi-chevron-bar-left"></i>
+          </button>
+          <!-- Mobile sidebar toggle -->
+          <button
+            class="sidebar-toggle-btn me-2"
+            id="sidebar-toggle"
+            aria-label="Toggle Navigation"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+        </div>
+        <!-- Right actions -->
+        <div class="navbar-actions"></div>
+      </header>
+      <!-- END: Top Navbar Component -->
+      <!-- START: Dashboard Header Banner -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Poin Wajib Mahasantri</h1>
+        </div>
+        <button class="btn-date-picker" type="button" id="date-picker-trigger">
+          <i class="bi bi-calendar4-event"></i>
+          <span id="selected-date-range"
+            >January 12, 2026 - January 23, 2026</span
+          >
+          <i class="bi bi-chevron-down ms-1"></i>
+        </button>
+      </div>
+      <!-- END: Dashboard Header Banner -->
+      <div class="row g-4">
+        <div class="col-12">
+          <div class="card rounded-4">
+            <div class="header-form border-bottom mt-">
+              <h5 class="fw-bold m-">Form Input Ibadah Wajib Harian</h5>
+              <p class="text-muted small m-1">
+                Input Poin shalat fardhu 5 waktu & dzikir.Setelah Klik
+                simpan,Anda akan di-redirect ke Dashboard.
+              </p>
+            </div>
+            <div class="card-body">
+              <form id="formInputWajib">
+                <!-- Nama -->
+                <div class="mb-3">
+                  <label for="namaMahasantri" class="form-label fw-semibold"
+                    >Nama Mahasantri</label
+                  >
+                  <select
+                    class="form-select"
+                    name="mahasantri_id"
+                    id="namaMahasantri"
+                    required
+                  >
+                    <option value="" selected disabled>-- Pilih nama --</option>
+                  </select>
+                </div>
+                <h6 class="fw-bold mb-3">
+                  <i class="fa-solid fa-clock text-success me-2"></i>Shalat
+                  Fardhu Berjamaah di Masjid
+                </h6>
+                <!-- Shalat Subuh -->
+                <div
+                  class="d-flex align-items-center bg-light border rounded-3 px-3 py-2 mb-2"
+                >
+                  <input
+                    class="form-check-input poin me-3 mt-0"
+                    type="checkbox"
+                    name="wajib[]"
+                    value="salat_subuh"
+                    data-poin="20"
+                    id="salatSubuh"
+                  />
+                  <label
+                    class="form-check-label d-flex justify-content-between align-items-center flex-grow-1 fw-semibold"
+                    for="salatSubuh"
+                    role="button"
+                  >
+                    <span>Shalat Subuh</span>
+                    <span
+                      class="badge rounded-pill bg-success-subtle text-primary-emphasis fw-medium"
+                      >+20 Poin</span
+                    >
+                  </label>
+                </div>
+                <div
+                  class="d-flex align-items-center bg-light border rounded-3 px-3 py-2 mb-2"
+                >
+                  <input
+                    class="form-check-input poin me-3 mt-0"
+                    type="checkbox"
+                    name="wajib[]"
+                    value="salat_dzuhur"
+                    data-poin="10"
+                    id="salatDzuhur"
+                  />
+                  <label
+                    class="form-check-label d-flex justify-content-between align-items-center flex-grow-1 fw-semibold"
+                    for="salatDzuhur"
+                    role="button"
+                  >
+                    <span>Shalat Dzuhur</span>
+                    <span
+                      class="badge rounded-pill bg-success-subtle text-primary-emphasis fw-medium"
+                      >+10 Poin</span
+                    >
+                  </label>
+                </div>
+                <div
+                  class="d-flex align-items-center bg-light border rounded-3 px-3 py-2 mb-2"
+                >
+                  <input
+                    class="form-check-input poin me-3 mt-0"
+                    type="checkbox"
+                    name="wajib[]"
+                    value="salat_ashar"
+                    data-poin="10"
+                    id="salatAshar"
+                  />
+                  <label
+                    class="form-check-label d-flex justify-content-between align-items-center flex-grow-1 fw-semibold"
+                    for="salatAshar"
+                    role="button"
+                  >
+                    <span>Shalat Ashar</span>
+                    <span
+                      class="badge rounded-pill bg-success-subtle text-primary-emphasis fw-medium"
+                      >+10 Poin</span
+                    >
+                  </label>
+                </div>
+                <div
+                  class="d-flex align-items-center bg-light border rounded-3 px-3 py-2 mb-2"
+                >
+                  <input
+                    class="form-check-input poin me-3 mt-0"
+                    type="checkbox"
+                    name="wajib[]"
+                    value="salat_maghrib"
+                    data-poin="10"
+                    id="salatMaghrib"
+                  />
+                  <label
+                    class="form-check-label d-flex justify-content-between align-items-center flex-grow-1 fw-semibold"
+                    for="salatMaghrib"
+                    role="button"
+                  >
+                    <span>Shalat Maghrib</span>
+                    <span
+                      class="badge rounded-pill bg-success-subtle text-primary-emphasis fw-medium"
+                      >+10 Poin</span
+                    >
+                  </label>
+                </div>
+                <div
+                  class="d-flex align-items-center bg-light border rounded-3 px-3 py-2 mb-2"
+                >
+                  <input
+                    class="form-check-input poin me-3 mt-0"
+                    type="checkbox"
+                    name="wajib[]"
+                    value="salat_isya"
+                    data-poin="10"
+                    id="salatIsya"
+                  />
+                  <label
+                    class="form-check-label d-flex justify-content-between align-items-center flex-grow-1 fw-semibold"
+                    for="salatIsya"
+                    role="button"
+                  >
+                    <span>Shalat Isya</span>
+                    <span
+                      class="badge rounded-pill bg-success-subtle text-primary-emphasis fw-medium"
+                      >+10 Poin</span
+                    >
+                  </label>
+                </div>
+                <h6 class="fw-bold mt-3">
+                  <i class="fa-solid fa-book-open text-success me-2"></i>Dzikir
+                  Al-Mat'surat
+                </h6>
+                <div
+                  class="d-flex align-items-center bg-light border rounded-3 px-3 py-2 mb-2"
+                >
+                  <input
+                    class="form-check-input poin me-3 mt-0"
+                    type="checkbox"
+                    name="sunnah[]"
+                    value="dzikir_pagi"
+                    data-poin="10"
+                    id="dzikirPagi"
+                  />
+                  <label
+                    class="form-check-label d-flex justify-content-between align-items-center flex-grow-1 fw-semibold"
+                    for="dzikirPagi"
+                    role="button"
+                  >
+                    <span>Dzikir Pagi</span>
+                    <span
+                      class="badge rounded-pill bg-success-subtle text-primary-emphasis fw-medium"
+                      >+10 Poin</span
+                    >
+                  </label>
+                </div>
+                <div
+                  class="d-flex align-items-center bg-light border rounded-3 px-3 py-2 mb-2"
+                >
+                  <input
+                    class="form-check-input poin me-3 mt-0"
+                    type="checkbox"
+                    name="sunnah[]"
+                    value="dzikir_petang"
+                    data-poin="10"
+                    id="dzikirPetang"
+                  />
+                  <label
+                    class="form-check-label d-flex justify-content-between align-items-center flex-grow-1 fw-semibold"
+                    for="dzikirPetang"
+                    role="button"
+                  >
+                    <span>Dzikir Petang</span>
+                    <span
+                      class="badge rounded-pill bg-success-subtle text-primary-emphasis fw-medium"
+                      >+10 Poin</span
+                    >
+                  </label>
+                </div>
+                <!-- item lain ditambah di sini -->
+                <p class="mb-3">
+                  Total poin hari ini: <strong id="totalPoin">0</strong>
+                </p>
+                <button
+                  type="submit"
+                  class="btn text-light"
+                  style="background-color: #198754; width: 100%;"
+                >
+                  Simpan Poin Wajib
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- START: Footer Component -->
+      <footer class="footer-custom">
+        <div class="footer-left">
+          <span class="footer-logo">
+            <i class="fa-solid fa-mosque me-2"></i> Simantri-14
+          </span>
+          <span class="footer-separator">|</span>
+          <span class="footer-copy"
+            >&copy; 2026 Dibuat oleh
+            <a class="fw-bold text-dark text-decoration-none"
+              >Team Simantri-14</a
+            >
+          </span>
+        </div>
+      </footer>
+      <!-- END: Footer Component -->
+    </div>
+    <!-- ==========================================
+         END: Main Content Area
+         ========================================== -->
+    <!-- Local Third-Party Libraries Script dependencies -->
+    <script src="template/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="template/assets/libs/apexcharts/apexcharts.min.js"></script>
+    <script src="template/assets/libs/flatpickr/flatpickr.min.js"></script>
+    <script
+      src="https://kit.fontawesome.com/d895bf82a5.js"
+      crossorigin="anonymous"
+    ></script>
+    <!-- Local dashboard interactions controller -->
+    <script src="template/assets/js/dashboard.js"></script>
+    <script src="template/assets/js/poin_wajib_script.js"></script>
+    <script src="template/assets/js/auth_script.js"></script>
+  </body>
+</html>
